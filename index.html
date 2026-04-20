@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klassenfahrt Amsterdam</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f8f4f0 0%, #f2ece6 50%, #eee6de 100%);
+      color: #1d1b19;
+      line-height: 1.6
+    }
+
+    img {
+      max-width: 100%;
+      display: block
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    .nav-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 3000;
+      padding: 16px 20px 0;
+      transition: transform .35s ease
+    }
+
+    .nav-wrap.hide {
+      transform: translateY(-120%)
+    }
+
+    nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      min-height: 72px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-radius: 18px;
+      background: rgba(255, 248, 243, .78);
+      border: 1px solid rgba(255, 255, 255, .45);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 34px rgba(34, 24, 18, .1)
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -.03em;
+      color: #171513
+    }
+
+    .logo span {
+      font-size: .8rem;
+      font-weight: 600;
+      color: #6d655d;
+      letter-spacing: 0
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: .95rem;
+      font-weight: 700;
+      color: #6f675f;
+      transition: .25s ease
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: rgba(255, 255, 255, .56);
+      color: #8f1f27;
+      outline: none
+    }
+
+    .menu-btn {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(30, 29, 27, .08);
+      background: rgba(255, 255, 255, .72);
+      border-radius: 12px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: #1e1d1b;
+      border-radius: 999px;
+      transition: .25s ease
+    }
+
+    .menu-btn.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg)
+    }
+
+    .menu-btn.active span:nth-child(2) {
+      opacity: 0
+    }
+
+    .menu-btn.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg)
+    }
+
+    header {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden
+    }
+
+    .hero-slider {
+      position: absolute;
+      inset: 0;
+      z-index: 0
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s ease
+    }
+
+    .hero-slide.active {
+      opacity: 1
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04)
+    }
+
+    .hero-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(17, 15, 14, .72) 0%, rgba(17, 15, 14, .48) 35%, rgba(17, 15, 14, .16) 68%, rgba(17, 15, 14, .26) 100%), linear-gradient(180deg, rgba(17, 15, 14, .18) 0%, rgba(17, 15, 14, .28) 100%)
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 150px 20px 80px;
+      display: flex;
+      align-items: center
+    }
+
+    .hero-text {
+      max-width: 650px;
+      color: white
+    }
+
+    .small-tag {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      backdrop-filter: blur(4px);
+      font-size: .9rem;
+      font-weight: 700;
+      background: rgba(163, 33, 39, .027);
+      color: #a32128;
+      border: 1px solid rgba(163, 33, 40, .12)
+    }
+
+    .small-tag1 {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .22);
+      backdrop-filter: blur(8px);
+      font-size: .9rem;
+      font-weight: 700;
+      color: white
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 7vw, 6.2rem);
+      line-height: .95;
+      letter-spacing: -.05em;
+      margin-bottom: 18px;
+      max-width: 10ch;
+      text-shadow: 0 14px 30px rgba(0, 0, 0, .16)
+    }
+
+    .hero-text p {
+      max-width: 58ch;
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, .86);
+      margin-bottom: 28px
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px
+    }
+
+    .main-btn,
+    .second-btn {
+      min-height: 50px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: .25s ease
+    }
+
+    .main-btn {
+      background: linear-gradient(135deg, #8f1f27, #bc4a4d);
+      color: white;
+      box-shadow: 0 16px 26px rgba(122, 20, 30, .22)
+    }
+
+    .second-btn {
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .24);
+      backdrop-filter: blur(8px);
+      color: white
+    }
+
+    .main-btn:hover,
+    .second-btn:hover,
+    .main-btn:focus-visible,
+    .second-btn:focus-visible {
+      transform: translateY(-2px);
+      outline: none
+    }
+
+    .quick-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 720px
+    }
+
+    .quick-box {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .18);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 24px rgba(0, 0, 0, .08)
+    }
+
+    .quick-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1rem;
+      color: white
+    }
+
+    .quick-box span {
+      color: rgba(255, 255, 255, .8);
+      font-size: .95rem
+    }
+
+    .hero-dots {
+      position: absolute;
+      left: 20px;
+      bottom: 24px;
+      z-index: 3;
+      display: flex;
+      gap: 8px
+    }
+
+    .hero-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .38);
+      border: 1px solid rgba(255, 255, 255, .48);
+      transition: .3s ease
+    }
+
+    .hero-dots span.active {
+      width: 28px;
+      background: white
+    }
+
+    main {
+      display: block
+    }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 90px 20px
+    }
+
+    .title-box {
+      margin-bottom: 34px
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -.04em;
+      line-height: 1.05
+    }
+
+    .title-box p {
+      max-width: 64ch;
+      color: #6e665d;
+      margin-top: 12px
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px
+    }
+
+    .info-card {
+      background: rgba(255, 250, 245, .82);
+      border: 1px solid rgba(30, 29, 27, .08);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 14px 32px rgba(40, 28, 20, .05)
+    }
+
+    .info-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem
+    }
+
+    .info-card p {
+      color: #6e665d
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 24px;
+      margin-top: 40px
+    }
+
+    .student-card {
+      text-align: center
+    }
+
+    .student-card img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, .08);
+      transition: .25s
+    }
+
+    .student-card img:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, .12)
+    }
+
+    .student-text {
+      margin-top: 12px
+    }
+
+    .student-text h3 {
+      font-size: 1rem;
+      margin-bottom: 4px
+    }
+
+    .student-text p {
+      font-size: .85rem;
+      color: #6e665d
+    }
+
+    .days {
+      display: flex;
+      flex-direction: column;
+      gap: 24px
+    }
+
+    .day-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+      background: rgba(255, 250, 246, .88);
+      border: 1px solid rgba(30, 29, 27, .08);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 18px 38px rgba(40, 28, 20, .06)
+    }
+
+    .day-row.reverse .day-image {
+      order: 2
+    }
+
+    .day-row.reverse .day-text {
+      order: 1
+    }
+
+    .day-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 330px;
+      object-fit: cover;
+      border-radius: 12px
+    }
+
+    .day-text {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center
+    }
+
+    .day-name {
+      display: inline-block;
+      width: fit-content;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(163, 33, 40, .1);
+      color: #a32128;
+      font-size: .9rem;
+      font-weight: 700;
+      margin-bottom: 14px
+    }
+
+    .day-text h3 {
+      font-size: clamp(1.7rem, 2.2vw, 2.3rem);
+      letter-spacing: -.03em;
+      margin-bottom: 10px
+    }
+
+    .day-text p {
+      color: #6e665d;
+      margin-bottom: 16px
+    }
+
+    .day-text ul {
+      list-style: none;
+      display: grid;
+      gap: 10px
+    }
+
+    .day-text li {
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid rgba(30, 29, 27, .06);
+      border-radius: 10px;
+      padding: 12px 14px
+    }
+
+    .gallery-wrap {
+      position: relative;
+      padding: 0 64px;
+      margin-bottom: 24px
+    }
+
+    .gallery-window {
+      overflow: hidden
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 16px;
+      transition: transform .4s ease;
+      will-change: transform
+    }
+
+    .gallery figure {
+      min-width: calc((100% - 48px) / 4);
+      flex: 0 0 calc((100% - 48px) / 4);
+      background: rgba(255, 250, 246, .88);
+      border: 1px solid rgba(30, 29, 27, .08);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 28px rgba(40, 28, 20, .05)
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover
+    }
+
+    .gallery figcaption {
+      padding: 16px;
+      color: #6e665d;
+      font-size: .95rem
+    }
+
+    .gallery-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(30, 29, 27, .08);
+      border-radius: 12px;
+      background: rgba(255, 248, 243, .94);
+      color: #1d1b19;
+      box-shadow: 0 14px 24px rgba(40, 28, 20, .08);
+      cursor: pointer;
+      font-size: 1.3rem;
+      font-weight: 700;
+      transition: .25s ease;
+      z-index: 2
+    }
+
+    .gallery-btn:hover,
+    .gallery-btn:focus-visible {
+      transform: translateY(-50%) scale(1.04);
+      background: white;
+      outline: none
+    }
+
+    .gallery-btn.prev {
+      left: 0
+    }
+
+    .gallery-btn.next {
+      right: 0
+    }
+
+    .gallery-btn:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      transform: translateY(-50%)
+    }
+
+    .gallery-status {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px
+    }
+
+    .gallery-status span {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(163, 33, 40, .18);
+      transition: .25s ease
+    }
+
+    .gallery-status span.active {
+      width: 28px;
+      background: #a32128
+    }
+
+    .video-box {
+      background: rgba(255, 250, 246, .88);
+      border: 1px solid rgba(30, 29, 27, .08);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 14px 28px rgba(40, 28, 20, .05)
+    }
+
+    .video-box h3 {
+      margin-bottom: 8px;
+      font-size: 1.3rem
+    }
+
+    .video-box p {
+      color: #6e665d;
+      margin-bottom: 16px
+    }
+
+    .video-box iframe {
+      width: 100%;
+      min-height: 430px;
+      border: 0;
+      border-radius: 12px;
+      display: block
+    }
+
+    .notes {
+      display: grid;
+      background: rgba(255, 250, 246, .9);
+      border: 1px solid rgba(30, 29, 27, .08);
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 18px 38px rgba(40, 28, 20, .06)
+    }
+
+    .notes-left {
+      padding: 18px
+    }
+
+    .notes p,
+    .notes li {
+      color: #6e665d
+    }
+
+    .tip-box {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(163, 33, 40, .06), rgba(181, 154, 122, .12));
+      border: 1px solid rgba(163, 33, 40, .08)
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px 40px
+    }
+
+    .footer-box {
+      border-top: 1px solid rgba(30, 29, 27, .08);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #6e665d
+    }
+
+    .footer-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #1e1d1b
+    }
+
+    @media (max-width:1080px) {
+
+      .hero,
+      .notes,
+      .day-row,
+      .day-row.reverse {
+        grid-template-columns: 1fr
+      }
+
+      .day-row.reverse .day-image,
+      .day-row.reverse .day-text {
+        order: initial
+      }
+
+      .hero-right {
+        min-height: 480px
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr
+      }
+
+      .gallery figure {
+        min-width: calc((100% - 16px) / 2);
+        flex-basis: calc((100% - 16px) / 2)
+      }
+    }
+
+    @media (max-width:760px) {
+      .nav-wrap {
+        padding: 12px 12px 0
+      }
+
+      nav {
+        border-radius: 14px;
+        padding: 14px;
+        align-items: center;
+        flex-direction: row;
+        flex-wrap: wrap
+      }
+
+      .menu-btn {
+        display: inline-flex;
+        margin-left: auto
+      }
+
+      .nav-links {
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(30, 29, 27, .08)
+      }
+
+      .nav-links.show {
+        display: flex
+      }
+
+      .nav-links a {
+        width: 100%;
+        text-align: center;
+        background: rgba(255, 255, 255, .58)
+      }
+
+      .hero-content {
+        padding: 150px 12px 60px
+      }
+
+      .quick-info,
+      .info-grid,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .student-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .gallery-wrap {
+        padding: 0 48px
+      }
+
+      .gallery figure {
+        min-width: 100%;
+        flex-basis: 100%
+      }
+
+      .video-box iframe {
+        min-height: 250px
+      }
+
+      section {
+        padding: 70px 12px
+      }
+
+      .day-text {
+        padding: 18px 10px 10px
+      }
+
+      .hero-dots {
+        left: 12px;
+        bottom: 16px
+      }
+
+      .gallery-btn {
+        width: 40px;
+        height: 40px
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        transition: none !important;
+        animation: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <body>
+
+    <header id="top">
+      <div class="hero-slider" id="heroSlider">
+        <div class="hero-slide active">
+          <img src="klassenfotoheader.jpg" alt="Amsterdam Bild für den Header" />
+        </div>
+        <div class="hero-slide">
+          <img src="achitektur2header.jpg" alt="Zweites Bild für den Header" />
+        </div>
+        <div class="hero-slide">
+          <img src="architekturheader3.jpg" alt="Drittes Bild für den Header" />
+        </div>
+      </div>
+
+      <div class="nav-wrap" id="navWrap">
+        <nav aria-label="Hauptnavigation">
+          <a class="logo" href="#top">
+            <span> <b>Klassenfahrt 2026 • Amsterdam</b></span>
+          </a>
+
+          <button class="menu-btn" id="menuBtn" aria-label="Navigation öffnen" aria-expanded="false"
+            aria-controls="mobileMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="nav-links" id="mobileMenu">
+            <a href="#overview">Überblick</a>
+            <a href="#students">Schüler</a>
+            <a href="#program">Programm</a>
+            <a href="#gallery">Gallerie</a>
+            <a href="#notes">Zusatz Infos</a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-text">
+
+          <h1>Trip nach Amsterdam 2026</h1>
+          <p>
+            Unsere Klassenfahrt nach Amsterdam war ein besonderes Erlebnis.
+            Gemeinsam haben wir neue Orte entdeckt, viel erlebt und unvergessliche Momente gesammelt.
+            Auf dieser Webseite teilen wir unsere Eindrücke und Erinnerungen.
+          </p>
+
+          <div class="hero-buttons">
+            <a class="main-btn" href="#program">Programm ansehen</a>
+            <a class="second-btn" href="#notes">Wichtige Infos</a>
+          </div>
+
+          <div class="quick-info">
+            <div class="quick-box">
+              <strong>Ziel:</strong>
+              <span>Amsterdam</span>
+            </div>
+            <div class="quick-box">
+              <strong>Dauer:</strong>
+              <span>5 Tage</span>
+            </div>
+            <div class="quick-box">
+              <strong>Klasse:</strong>
+              <span>12GMTA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-dots" id="heroDots" aria-hidden="true">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+      <section id="overview">
+        <div class="title-box">
+          <div class="small-tag">Überblick</div>
+          <h2 id="overview-title"><b>Der Inhalt der Webseite</b></h2>
+
+          <p>
+            Auf dieser Webseite findest du alle wichtigen Informationen zu unserer Klassenfahrt nach Amsterdam.
+            Wir zeigen dir unsere Erlebnisse, stellen unsere Klasse vor und teilen besondere Momente in Bildern und
+            Videos.
+          </p>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Die Ausflüge</h3>
+            <p>Während unserer Klassenfahrt haben wir verschiedene Ausflüge unternommen und viele Orte in Amsterdam
+              entdeckt.
+              Hier bekommst du einen Überblick über unsere Aktivitäten.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>Die Klasse 12GMTA</h3>
+            <p>Diese Webseite wurde im Rahmen des Lernfelds 15 (Projektmanagement) erstellt.
+              Ein Teil der Klasse 12GMTA hat gemeinsam an der Planung, Gestaltung und Umsetzung gearbeitet.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>Der Videovlog</h3>
+            <p>In unserem Videovlog zeigen wir Eindrücke und besondere Momente unserer Klassenfahrt.
+              So kannst du die Reise noch einmal erleben.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="students" aria-labelledby="students-title">
+        <div class="title-box">
+          <div class="small-tag">Schüler</div>
+          <h2 id="students-title"><b>Die Schüler der 12GMTA</b></h2>
+
+          <p>
+              Die Schüler gehören zur Klasse 12GMTA, die gemeinsam an der Klssenfahrt teigenommen hat. 
+              Hier siehst du die Teilnehmer der Reise.
+          </p>
+        </div>
+
+        <div class="student-grid">
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Finn Artmann</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Elias Auer</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Nikita Avdieienko</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Anna Bieron</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Natalia Bohata </h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Paul Buchner</h3>
+
+            </div>
+          </article>
+        </div>
+
+        <div class="student-grid">
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Lina Ceh</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Yunus Cirak</h3>
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Fabio DiSclafani </h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Anica Hergenröther</h3>
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Mattheo Hermann</h3>
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Khadija Jatouri</h3>
+            </div>
+          </article>
+        </div>
+
+        <div class="student-grid">
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Ruslan Korzhov</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Stanislav Li</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Alina Luckhaus</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Hatice Miyanyedi </h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Lisann Mulch</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Naemi Omar</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Maksym Pasichnyk </h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Eleonora Prelle</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Anastasia Propisnov</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Mark Schwarzkopf </h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Joelle Sebastian</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Katharina Steul</h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Luana Sulzbach </h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Jason Walter </h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Jonas Weil </h3>
+
+            </div>
+          </article>
+
+          <article class="student-card">
+            <img src="Platzhalter.jpg" alt="" />
+            <div class="student-text">
+              <h3>Emin Zerrouki </h3>
+
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="program" aria-labelledby="program-title">
+        <div class="title-box">
+          <div class="small-tag">Wochenprogramm</div>
+          <h2 id="program-title"><b>Tagesübersicht der Klassenfahrt</b></h2>
+
+          <p>
+            Hier findest du einen Überblick über unsere Klassenfahrt und einzelen Tage.
+          </p>
+        </div>
+
+        <div class="days">
+          <article class="day-row">
+            <div class="day-image">
+              <img src="tag1.jpg" alt="" />
+            </div>
+            <div class="day-text">
+              <div class="day-name">Montag</div>
+              <h3><b>TAG 1 / Ankunft</b></h3>
+              <p>
+                Wir sind in Amsterdam angekommen und haben unsere Unterkunft aufgesucht. Anschließend hatten wir Zeit,
+                die Umgebung zu erkunden.
+              </p>
+              <ul>
+                <li>Anreise nach Amsterdam</li>
+                <li>Check-in in der Unterkunft</li>
+                <li>Erste Erkundung der Stadt</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="day-row reverse">
+            <div class="day-image">
+              <img src="tag2.jpg" alt="" />
+            </div>
+            <div class="day-text">
+              <div class="day-name">Dienstag</div>
+              <h3><b>Tag 2 / Grachtenfahrt</b></h3>
+              <p>
+                Am zweiten Tag haben wir eine Grachtenfahrt gemacht und die Stadt vom Wasser aus entdeckt.
+                Dabei konnten wir viele bekannte Sehenswürdigkeiten sehen.
+              </p>
+              <ul>
+                <li>Grachtenfahrt durch Amsterdam</li>
+                <li>Sehenswürdigkeiten entdecken</li>
+                <li>Freizeit in der Stadt</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="day-row">
+            <div class="day-image">
+              <img src="tag3.jpg" alt="" />
+            </div>
+            <div class="day-text">
+              <div class="day-name">Mittwoch</div>
+              <h3><b>Tag 3 / Madame Tussauds</b></h3>
+              <p>
+                Am dritten Tag haben wir das Madame Tussauds besucht und viele bekannte Persönlichkeiten als
+                Wachsfiguren gesehen.
+                Es war ein lustiger und spannender Tag.
+              </p>
+              <ul>
+                <li>Besuch im Madame Tussauds</li>
+                <li>Fotos mit Wachsfiguren</li>
+                <li>Feizeit in der Stadt</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="day-row reverse">
+            <div class="day-image">
+              <img src="tag4.jpg" alt="" />
+            </div>
+            <div class="day-text">
+              <div class="day-name">Donnerstag</div>
+              <h3><b>Tag 4 / Mocco Museum</b></h3>
+              <p>
+                Am vierten Tag waren wir im Moco Museum und haben moderne Kunst kennengelernt.
+                Danach hatten wir noch Zeit, die Stadt weiter zu erkunden.
+              </p>
+              <ul>
+                <li>Besuch im Moco Museum </li>
+                <li>Moderne Kunst entdecken</li>
+                <li>Freizeit in der Stadt</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="day-row">
+            <div class="day-image">
+              <img src="tag5.jpg" alt="" />
+            </div>
+            <div class="day-text">
+              <div class="day-name">Freitag</div>
+              <h3><b>Tag 5 / Abfahrt</b></h3>
+              <p>
+                Am letzten Tag haben wir unsere Sachen gepackt und uns von Amsterdam verabschiedet.
+                Mit vielen schönen Erinnerungen sind wir wieder nach Hause gefahren.
+              </p>
+              <ul>
+                <li>Koffer packen</li>
+                <li>Abreise aus Amsterdam</li>
+                <li>Rückfahrt nach Hause</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="gallery" aria-labelledby="gallery-title">
+        <div class="title-box">
+          <div class="small-tag">Gallerie</div>
+          <h2 id="gallery-title"><b>Fotos und Video Impression</b></h2>
+          <p>Hier findest du Eindrücke unserer Klassenfahrt in Form von Fotos und Videos.
+            Sie zeigen besondere Momente und Erinnerungen, die wir gemeinsam erlebt haben.
+          </p>
+        </div>
+
+        <div class="gallery-wrap">
+          <button class="gallery-btn prev" id="galleryPrev" aria-label="Ein Bild nach links">&#10094;</button>
+          <div class="gallery-window">
+            <div class="gallery gallery-track" id="galleryTrack">
+              <figure><img src="bild1.jpg" alt="" />
+                <figcaption>Eindrücke aus Amsterdam bei Nacht</figcaption>
+              </figure>
+              <figure><img src="bild2.jpg" alt="" />
+                <figcaption>Besuch im Moco Museum</figcaption>
+              </figure>
+              <figure><img src="bild3.jpg" alt="" />
+                <figcaption>Kunst aus einem Laden in der Stadt</figcaption>
+              </figure>
+              <figure><img src="bild4.1.jpg" alt="" />
+                <figcaption>Abendstimmung in der Stadt</figcaption>
+              </figure>
+              <figure><img src="bild5.jpg" alt="" />
+                <figcaption>Typische Architektur in Amsterdam</figcaption>
+              </figure>
+              <figure><img src="bild7.jpg" alt="" />
+                <figcaption>Gassen der Altstadt</figcaption>
+              </figure>
+              <figure><img src="bild6.jpg" alt="" />
+                <figcaption>Grachten und Wasserwege</figcaption>
+              </figure>
+              <figure><img src="bild8.1.jpg" alt="" />
+                <figcaption>Typisch Bunt geschmücktes Fahrrad</figcaption>
+              </figure>
+              <figure><img src="bild9.jpg" alt="" />
+                <figcaption>Schmales Haus mit optischer Täuschung</figcaption>
+              </figure>
+              <figure><img src="bild10.jpg" alt="" />
+                <figcaption>Besuch beim Anne Frank Haus</figcaption>
+              </figure>
+              <figure><img src="foto11.jpg" alt="" />
+                <figcaption>Rijksmuseum in Amsterdam</figcaption>
+              </figure>
+              <figure><img src="foto12.jpg" alt="" />
+                <figcaption>Blumenmarkt in der Stadt</figcaption>
+              </figure>
+            </div>
+          </div>
+          <button class="gallery-btn next" id="galleryNext" aria-label="Ein Bild nach rechts">&#10095;</button>
+          <div class="gallery-status" id="galleryStatus" aria-hidden="true"></div>
+        </div>
+
+        <div class="video-box">
+          <h3><b>Videobereich</b></h3>
+          <p>Hier  kannst du unseren Videovlog zur Klassenfahrt ansehen und die besten Momente noch einmal erleben.</p>
+          <iframe src="https://www.youtube.com/embed/KS7Sy3-v3wI?si=grpraUZwB6PFi-Xk" title="" loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+      </section>
+
+      <section id="notes" aria-labelledby="notes-title">
+        <div class="title-box">
+          <div class="small-tag">Zusatz Infos</div>
+          <h2 id="notes-title"><b>Die Historie von Amsterdam</b></h2>
+
+        </div>
+        <div class="notes">
+          <div>
+            <h3>Enstehungsgeschichte</h3>
+            <p>Amsterdam, für viele nur als die Hauptstadt der Niederlande bekannt, bietet allerdings eine interessante,
+              weitreichende Historie. Tauchen wir ein in ein paar grundlegende Informationen des Reiseziels der 12GMTA.
+              Amsterdam entstand als kleine Fischersiedlung Ende des 12. Jahrhunderts. Der Name ergibt sich aus der
+              Entstehung eines Damms im Jahre 1270 an der Amstel. Daraus ergab sich über die Jahre der Stadtname. Über
+              die Jahre ergaben sich immer mehr wirtschaftliche und rechtliche Entwicklungen rund um die Region, bis die
+              Stadt 1317 in die Grafschaft Holland eingegliedert wurde. So wuchs die kleine Fischerregion zu einem der
+              wichtigsten Handelsgebiete Europas. Heutzutage ist Amsterdam die bevölkerungsreichste Stadt des
+              Königreichs der Niederlande. <br><br>
+              <h3>Symbolik Amsterdams</h3>
+              Die Stadtflagge Amsterdams besteht aus drei horizontalen Streifen, wobei der obere und untere rot ist und
+              der mittige schwarz ist. Auf der mittigen Linie zieren ebenfalls drei weiße Kreuze die Flagge. Die Farben
+              lassen sich aus dem Wappen der Stadt ableiten, während die drei Kreuze sogenannte Andreaskreuze sind;
+              diese repräsentieren die drei Plagen der Stadt. Diese stellen die Flut, das Feuer und die Pest dar. In
+              Amsterdam begrüßt man sich mit „Hoi“. Generell gilt eine freundliche und tolerante Kultur in den
+              Niederlanden. Einige Traditionen in Amsterdam sollte man allerdings schon kennen, um nicht in ein
+              Fettnäpfchen zu treten. So zum Beispiel den Königstag am 27.04., an dem die Stadt in orangen
+              Nationalfarben geschmückt wird. Zudem finden Märkte und Bootsparaden in den Amsterdamer Grachtenkanälen
+              statt. <br><br>
+              <h3>Tradition und Sehenswürdigkeiten</h3>
+              Zu den kulinarischen Traditionen gehören z. B. roher Hering, Stroopwafels (Sirupwaffeln) oder der berühmte
+              niederländische Käse. Auch eine zentrale Rolle in der Amsterdamer Geschichte spielt das Rotlichtviertel
+              (De Wallen), da dieses eng mit dem Hafen und der Historie der Stadt verbunden ist und heute eine starke
+              Wirtschaftskraft entwickelt hat. Amsterdam glänzt auch durch seine berühmten Persönlichkeiten wie die
+              Künstler Van Gogh und Rembrandt oder historische Figuren wie Anne Frank. Einige Orte in Amsterdam lohnen
+              sich zu sehen, so z. B. das Rijksmuseum, eine Grachtenfahrt, das Van-Gogh-Museum, das Anne-Frank-Haus, das
+              Rotlichtviertel, die Heineken Experience, der Dam-Platz, Jordaan, der Vondelpark oder das Rembrandthaus.
+              Es bleibt also eine offene, tolerante Kultur und eine besondere Historie mit schöner Architektur, naher
+              Lage zum Meer und definitiv eine sehenswerte Erfahrung.
+            </p>
+
+
+          </div>
+        </div>
+
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-box">
+        <div class="footer-left"><strong>Amsterdam Klassenfahrt Webseite</strong><span>School Web Projekt Über die
+            Klassenfahrt nach Amsterdam.</span></div>
+        <div class="footer-middle"><strong>Copyright</strong><span>© 2026 Projekt LF15. Alle Rechte reserviert.</span>
+        </div>
+        <div class="footer-right"><strong>Credits</strong><span>Gestalltet und geschrieben von Fabio und
+            Mark.</span><span>Genutze Fotos und Videos wurden bereit gestellt von Anastasia und Anica.</span>
+          <span>Das Video wurde von Emin geschnitten</span>
+          </div>
+      </div>
+    </footer>
+
+    <script>
+      const navWrap = document.getElementById('navWrap');
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('#heroDots span');
+      let oldScroll = window.scrollY;
+      let currentSlide = 0;
+
+      function handleNav() {
+        const newScroll = window.scrollY;
+        if (newScroll > oldScroll && newScroll > 150) navWrap.classList.add('hide');
+        else navWrap.classList.remove('hide');
+        oldScroll = newScroll;
+      }
+
+      function showSlide(index) {
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+      }
+
+      function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      }
+
+      window.addEventListener('scroll', handleNav, { passive: true });
+
+      menuBtn.addEventListener('click', function () {
+        menuBtn.classList.toggle('active');
+        mobileMenu.classList.toggle('show');
+        menuBtn.setAttribute('aria-expanded', mobileMenu.classList.contains('show') ? 'true' : 'false');
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          menuBtn.classList.remove('active');
+          mobileMenu.classList.remove('show');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      if (slides.length > 1) setInterval(nextSlide, 4500);
+
+      const galleryTrack = document.getElementById('galleryTrack');
+      const galleryPrev = document.getElementById('galleryPrev');
+      const galleryNext = document.getElementById('galleryNext');
+      const galleryFigures = galleryTrack.querySelectorAll('figure');
+      const galleryStatus = document.getElementById('galleryStatus');
+      let galleryIndex = 0;
+      let visibleItems = 4;
+
+      function getVisibleItems() {
+        if (window.innerWidth <= 760) return 1;
+        if (window.innerWidth <= 1080) return 2;
+        return 4;
+      }
+
+      function buildGalleryDots(maxIndex) {
+        galleryStatus.innerHTML = '';
+        for (let i = 0; i <= maxIndex; i++) {
+          const dot = document.createElement('span');
+          if (i === galleryIndex) dot.classList.add('active');
+          galleryStatus.appendChild(dot);
+        }
+      }
+
+      function updateGallery() {
+        visibleItems = getVisibleItems();
+        const maxIndex = Math.max(0, galleryFigures.length - visibleItems);
+        if (galleryIndex > maxIndex) galleryIndex = maxIndex;
+        const figureWidth = galleryFigures[0].getBoundingClientRect().width;
+        const gap = 16;
+        const moveX = galleryIndex * (figureWidth + gap);
+        galleryTrack.style.transform = 'translateX(-' + moveX + 'px)';
+        galleryPrev.disabled = galleryIndex === 0;
+        galleryNext.disabled = galleryIndex === maxIndex;
+        buildGalleryDots(maxIndex);
+      }
+
+      galleryNext.addEventListener('click', function () {
+        const maxIndex = Math.max(0, galleryFigures.length - visibleItems);
+        if (galleryIndex < maxIndex) {
+          galleryIndex++;
+          updateGallery();
+        }
+      });
+
+      galleryPrev.addEventListener('click', function () {
+        if (galleryIndex > 0) {
+          galleryIndex--;
+          updateGallery();
+        }
+      });
+
+      window.addEventListener('resize', updateGallery);
+      window.addEventListener('load', updateGallery);
+    </script>
+  </body>
+
+</html>
